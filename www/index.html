@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: gap: https://ssl.gstatic.com; script-src 'self' 'unsafe-eval' https://code.jquery.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://code.jquery.com; connect-src 'self' data: gap: https://vptpsdzeeoexnldcmwlc.supabase.co https://*.googleapis.com https://*.firebaseauth.com https://*.firebasedatabase.app wss://*.firebasedatabase.app; img-src 'self' data: content: https://*.supabase.co; media-src *; font-src 'self' https://code.jquery.com;">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Janariapp</title>
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== Portada ===== -->
+  <div data-role="page" id="portada">
+    <div class="fondo-emojis" id="fondo-emojis"></div>
+    <div data-role="header" data-theme="a">
+      <h1>JANARIAPP</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-portada" value="es" checked>
+        <label for="idioma-es-portada">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-portada" value="eu">
+        <label for="idioma-eu-portada">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <a class="boton-inicio" href="#explicacion">
+        <img src="img/imagen.png" alt="JanariApp" class="logo-portada">
+      </a>
+    </div>
+  </div>
+
+  <!-- ===== Explicación ===== -->
+  <div data-role="page" id="explicacion">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="explicacion">Explicación</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-explicacion" value="es">
+        <label for="idioma-es-explicacion">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-explicacion" value="eu">
+        <label for="idioma-eu-explicacion">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <audio controls src="audio/descripcion.mp3"></audio>    
+    </div>
+    <div data-role="footer" class="footer2">
+      <a href="#portada" data-role="button" data-theme="b" data-transition="fade" data-i18n="anterior"></a>
+      <a href="#identificacion" data-role="button" data-theme="b" data-transition="slide" data-i18n="siguiente"></a>
+    </div>
+  </div>
+
+  <!-- ===== Identificación ===== -->
+  <div data-role="page" id="identificacion">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="identificacion"></h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-identificacion" value="es">
+        <label for="idioma-es-identificacion">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-identificacion" value="eu">
+        <label for="idioma-eu-identificacion">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <a href="#iniciar-sesion" data-role="button" data-theme="b" data-i18n="iniciar_sesion"></a>
+      <a href="#crear-cuenta" data-role="button" data-theme="b" data-i18n="crear_cuenta"></a>
+    </div>
+  </div>
+
+  <!-- ===== Crear cuenta ===== -->
+  <div data-role="page" id="crear-cuenta">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="crear_cuenta"></h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-crear-cuenta" value="es">
+        <label for="idioma-es-crear-cuenta">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-crear-cuenta" value="eu">
+        <label for="idioma-eu-crear-cuenta">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <label for="reg-colectivo" data-i18n="colectivo"></label>
+      <select name="colectivo" id="reg-colectivo" data-native-menu="false">
+        <option value="1" data-i18n="profesorado">Profesorado</option>
+        <option value="2" data-i18n="alumnado">Alumnado</option>
+      </select>
+      <label for="reg-usuario" data-i18n="usuario">Usuario</label>
+      <input type="text" name="reg-usuario" id="reg-usuario" placeholder="Usuario" data-i18n-placeholder="usuario">
+      <label for="reg-contrasena" data-i18n="contrasena">Contraseña</label>
+      <input type="password" name="reg-contrasena" id="reg-contrasena" placeholder="Contraseña" data-i18n-placeholder="contrasena">
+      <label for="reg-fecha-nac" data-i18n="fecha_nac">Fecha de nacimiento</label>
+      <input type="date" name="reg-fecha-nac" id="reg-fecha-nac">
+      <div data-role="footer" class="footer2">
+        <a href="#menu-principal" data-role="button" data-theme="b" id="btn-crear-cuenta" data-i18n="crear_cuenta_btn">Crear cuenta</a>
+        <a href="#identificacion" data-role="button" data-rel="back">←</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Iniciar sesión ===== -->
+  <div data-role="page" id="iniciar-sesion">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="iniciar_sesion"></h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-iniciar-sesion" value="es">
+        <label for="idioma-es-iniciar-sesion">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-iniciar-sesion" value="eu">
+        <label for="idioma-eu-iniciar-sesion">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <label for="usuario" data-i18n="usuario">Usuario</label>
+      <input type="text" name="usuario" id="usuario" placeholder="Usuario" data-i18n-placeholder="usuario">
+      <label for="contrasena" data-i18n="contrasena">Contraseña</label>
+      <input type="password" name="contrasena" id="contrasena" placeholder="Contraseña" data-i18n-placeholder="contrasena">
+      <a href="#menu-principal" data-role="button" data-theme="b" id="btn-iniciar-sesion" data-i18n="iniciar_sesion">Iniciar sesión</a>
+      <a href="#identificacion" data-role="button" data-rel="back">←</a>
+    </div>
+  </div>
+
+  <!-- ===== Menú principal ===== -->
+  <div data-role="page" id="menu-principal">
+    <div data-role="header" data-theme="a">
+      <a href="#ajustes" data-icon="gear" data-position="left" data-i18n="ajustes">Ajustes</a>
+      <h1 data-i18n="menu_principal">Menú principal</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-menu-principal" value="es">
+        <label for="idioma-es-menu-principal">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-menu-principal" value="eu">
+        <label for="idioma-eu-menu-principal">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <p class="bienvenida" id="mensaje-bienvenida"></p>
+      <div data-role="controlgroup" data-type="vertical">
+        <a href="#juego-piramide" data-role="button" data-i18n="juego_piramide">▲ Juego pirámide</a>
+        <a href="#ranking" data-role="button" data-i18n="ranking">🏆 Ranking</a>
+        <a href="#crear-menu" data-role="button" data-i18n="crear_menu">👩🍳 Crear menú</a>
+        <a href="#alimentos-sanos" data-role="button" data-i18n="alimentos_sanos">🍙 Alimentos sanos</a>
+        <a href="#compartir-menu" data-role="button" data-i18n="compartir_menu">📷 Compartir menú</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Ajustes ===== -->
+  <div data-role="page" id="ajustes">
+    <div data-role="header" data-theme="a">
+      <a href="#menu-principal" data-icon="home" data-position="left" data-i18n="inicio">Inicio</a>
+      <h1 data-i18n="ajustes">Ajustes</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-ajustes" value="es">
+        <label for="idioma-es-ajustes">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-ajustes" value="eu">
+        <label for="idioma-eu-ajustes">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <div data-role="controlgroup" data-type="vertical">
+        <a href="#cambiar-contrasena" data-role="button" data-i18n="cambiar_contrasena">Cambiar contraseña</a>
+      </div>
+      <a href="#portada" data-role="button" id="btn-cerrar-sesion" data-i18n="cerrar_sesion">Cerrar sesión</a>
+    </div>
+  </div>
+
+  <!-- ===== Cambiar contraseña ===== -->
+  <div data-role="page" id="cambiar-contrasena">
+    <div data-role="header" data-theme="a">
+      <a href="#ajustes" data-icon="back" data-position="left" data-i18n="atras">Atrás</a>
+      <h1 data-i18n="cambiar_contrasena">Cambiar contraseña</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-cambiar-contrasena" value="es">
+        <label for="idioma-es-cambiar-contrasena">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-cambiar-contrasena" value="eu">
+        <label for="idioma-eu-cambiar-contrasena">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <label for="contrasena-actual" data-i18n="contrasena_actual">Contraseña actual</label>
+      <input type="password" name="contrasena-actual" id="contrasena-actual" data-i18n-placeholder="contrasena_actual">
+      <label for="nueva-contrasena" data-i18n="nueva_contrasena">Nueva contraseña</label>
+      <input type="password" name="nueva-contrasena" id="nueva-contrasena" data-i18n-placeholder="nueva_contrasena">
+      <a href="#ajustes" data-role="button" data-theme="b" id="btn-guardar-contrasena" data-i18n="guardar">✓ Guardar</a>
+    </div>
+  </div>
+
+  <!-- ===== Ranking ===== -->
+  <div data-role="page" id="ranking">
+    <div data-role="header" data-theme="a">
+      <a href="#menu-principal" data-icon="home" data-position="left" data-i18n="inicio">Inicio</a>
+      <h1 data-i18n="ranking_total">Ranking total</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-ranking" value="es">
+        <label for="idioma-es-ranking">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-ranking" value="eu">
+        <label for="idioma-eu-ranking">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <ul data-role="listview" data-inset="true" id="lista-ranking-total"></ul>
+    </div>
+  </div>
+
+
+  <!-- ===== Crear menú (cómo jugar) ===== -->
+  <div data-role="page" id="crear-menu">
+    <div data-role="header" data-theme="a">
+      <a href="#menu-principal" data-icon="home" data-position="left" data-i18n="inicio">Inicio</a>
+      <h1 data-i18n="como_jugar">Cómo jugar</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-crear-menu" value="es">
+        <label for="idioma-es-crear-menu">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-crear-menu" value="eu">
+        <label for="idioma-eu-crear-menu">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <video controls src="video/normas.mp4" class="video-normas"></video>
+      <a href="#elegir-alimentos" data-role="button" data-theme="b" data-i18n="empezar">✓ Empezar</a>
+    </div>
+  </div>
+
+  <!-- ===== Elegir alimentos ===== -->
+  <div data-role="page" id="elegir-alimentos">
+    <div data-role="header" data-theme="a">
+      <a href="#menu-principal" data-icon="home" data-position="left" data-i18n="inicio">Inicio</a>
+      <h1 data-i18n="elige_5">Elige 5 alimentos</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-elegir-alimentos" value="es">
+        <label for="idioma-es-elegir-alimentos">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-elegir-alimentos" value="eu">
+        <label for="idioma-eu-elegir-alimentos">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <p><span data-i18n="seleccionados">Seleccionados</span>: <span id="contador-seleccion">0</span>/5</p>
+      <div id="lista-alimentos" class="grid-alimentos"></div>
+      <a href="#elegir-alimentos" data-role="button" id="btn-reiniciar-menu" data-i18n="reiniciar">Reiniciar</a>
+      <a href="#puntuacion-menu" data-role="button" data-theme="b" id="btn-calcular-menu" data-i18n="calcular">✓ Calcular</a>
+    </div>
+  </div>
+
+  <!-- ===== Puntuación menú ===== -->
+  <div data-role="page" id="puntuacion-menu">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="puntuacion_menu">Puntuación del menú</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-puntuacion-menu" value="es">
+        <label for="idioma-es-puntuacion-menu">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-puntuacion-menu" value="eu">
+        <label for="idioma-eu-puntuacion-menu">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <p><span data-i18n="puntuacion">Puntuación</span>: <span id="puntos-menu">0</span></p>
+      <p><span data-i18n="puntuacion_con_tiempo">Puntuación con tiempo</span>: <span id="puntos-final-menu">0,0</span>/10</p>
+      <p><span data-i18n="tiempo_empleado">Tiempo empleado</span>: <span id="tiempo-menu">0,0</span> s</p>
+      <p data-i18n="puntuacion_leyenda">Verde = 3 pts, naranja = 1 pt, rojo = 0 pts</p>
+      <a href="#menu-principal" data-role="button" data-theme="b" data-i18n="ok">OK</a>
+      <a href="#elegir-alimentos" data-role="button" id="btn-reiniciar-menu2" data-i18n="reiniciar">Reiniciar</a>
+    </div>
+  </div>
+
+  <!-- ===== Juego pirámide ===== -->
+  <div data-role="page" id="juego-piramide">
+    <div data-role="header" data-theme="a">
+      <a href="#menu-principal" data-icon="home" data-position="left" data-i18n="menu">Menú</a>
+      <h1 data-i18n="juego_piramide">Juego pirámide</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-juego-piramide" value="es">
+        <label for="idioma-es-juego-piramide">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-juego-piramide" value="eu">
+        <label for="idioma-eu-juego-piramide">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <div class="piramide">
+        <div class="nivel nivel-1" data-i18n="nivel1">1 (arriba, más sano)</div>
+        <div class="nivel nivel-2" data-i18n="nivel2">2 (medio)</div>
+        <div class="nivel nivel-3" data-i18n="nivel3">3 (abajo, menos sano)</div>
+      </div>
+      <p data-i18n="piramide_instr">Escribe el número (1-3) que corresponde a cada alimento (+2 pts por acierto):</p>
+      <div id="lista-piramide"></div>
+      <a href="#resultado-piramide" data-role="button" data-theme="b" id="btn-calcular-piramide">✓</a>
+    </div>
+  </div>
+
+  <!-- ===== Resultado pirámide ===== -->
+  <div data-role="page" id="resultado-piramide">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="resultado_piramide">Resultado pirámide</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-resultado-piramide" value="es">
+        <label for="idioma-es-resultado-piramide">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-resultado-piramide" value="eu">
+        <label for="idioma-eu-resultado-piramide">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <p><span data-i18n="puntuacion">Puntuación</span>: <span id="puntos-piramide">0</span></p>
+      <p><span data-i18n="puntuacion_con_tiempo">Puntuación con tiempo</span>: <span id="puntos-final-piramide">0,0</span>/10</p>
+      <p><span data-i18n="tiempo_empleado">Tiempo empleado</span>: <span id="tiempo-piramide">0,0</span> s</p>
+      <p id="solucion-piramide"></p>
+      <a href="#menu-principal" data-role="button" data-theme="b" data-i18n="ok">OK</a>
+    </div>
+  </div>
+
+  <!-- ===== Alimentos sanos ===== -->
+  <div data-role="page" id="alimentos-sanos">
+    <div data-role="header" data-theme="a">
+      <a href="#menu-principal" data-icon="home" data-position="left" data-i18n="menu">Menú</a>
+      <h1 data-i18n="pulsa_sanos">Pulsa los alimentos sanos</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-alimentos-sanos" value="es">
+        <label for="idioma-es-alimentos-sanos">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-alimentos-sanos" value="eu">
+        <label for="idioma-eu-alimentos-sanos">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <p data-i18n="sanos_instr">Elige todos los alimentos sanos. Los aciertos dan hasta 10 puntos base; el tiempo reduce la puntuación final (máximo 9,9).</p>
+      <div id="lista-alimentos-sanos" class="grid-alimentos"></div>
+      <a href="#resultado-sanos" data-role="button" data-theme="b" id="btn-calcular-sanos">✓</a>
+    </div>
+  </div>
+
+  <!-- ===== Resultado alimentos sanos ===== -->
+  <div data-role="page" id="resultado-sanos">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="resultado">Resultado</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-resultado-sanos" value="es">
+        <label for="idioma-es-resultado-sanos">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-resultado-sanos" value="eu">
+        <label for="idioma-eu-resultado-sanos">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <p><span data-i18n="puntuacion">Puntuación</span>: <span id="puntos-sanos">0</span>/10</p>
+      <p><span data-i18n="puntuacion_con_tiempo">Puntuación con tiempo</span>: <span id="puntos-final-sanos">0,0</span>/10</p>
+      <p><span data-i18n="tiempo_empleado">Tiempo empleado</span>: <span id="tiempo-sanos">0,0</span> s</p>
+      <p><span data-i18n="solucion">Solución</span>: <span id="solucion-sanos"></span></p>
+      <a href="#menu-principal" data-role="button" data-theme="b" data-i18n="ok">OK</a>
+    </div>
+  </div>
+
+  <!-- ===== Compartir menú ===== -->
+  <div data-role="page" id="compartir-menu">
+    <div data-role="header" data-theme="a">
+      <a href="#menu-principal" data-icon="home" data-position="left" data-i18n="inicio">Inicio</a>
+      <h1 data-i18n="compartir_tu_menu">Compartir tu menú</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-compartir-menu" value="es">
+        <label for="idioma-es-compartir-menu">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-compartir-menu" value="eu">
+        <label for="idioma-eu-compartir-menu">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <label for="texto-publicacion" data-i18n="texto_opcional">Texto (opcional):</label>
+      <input type="text" id="texto-publicacion" data-i18n-placeholder="texto_opcional">
+      <input type="file" id="subir-archivo" accept="image/*,video/*,audio/*">
+      <a href="#" data-role="button" data-theme="b" id="btn-publicar" data-i18n="publicar">⬆ Publicar en el blog</a>
+      <a href="#camara" data-role="button" data-theme="b" data-i18n="camara">Cámara</a>
+      <a href="#fotos-amigos" data-role="button" data-i18n="fotos_amigos">📁 Fotos y vídeos de amigos</a>
+    </div>
+  </div>
+
+  <!-- ===== Cámara ===== -->
+  <div data-role="page" id="camara">
+    <div data-role="header" data-theme="a">
+      <a href="#compartir-menu" data-icon="back" data-position="left" data-i18n="atras">Atrás</a>
+      <h1 data-i18n="camara">Cámara</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-camara" value="es">
+        <label for="idioma-es-camara">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-camara" value="eu">
+        <label for="idioma-eu-camara">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <div id="camara-nativa" style="display:none">
+        <a href="#" data-role="button" data-theme="b" id="btn-foto-nativa" data-i18n="foto_nativa">📷 Hacer foto</a>
+      </div>
+      <div id="camara-webview">
+        <video id="video-camara" autoplay playsinline></video>
+        <a href="#" data-role="button" data-theme="b" id="btn-capturar" data-i18n="hacer_foto">📷 Hacer foto</a>
+      </div>
+      <div id="publicar-foto" style="display:none">
+        <label for="texto-foto" data-i18n="texto_opcional">Texto (opcional):</label>
+        <input type="text" id="texto-foto" data-i18n-placeholder="texto_opcional">
+        <a href="#" data-role="button" data-theme="b" id="btn-publicar-foto" data-i18n="publicar">⬆ Publicar en el blog</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Fotos y vídeos de amigos ===== -->
+  <div data-role="page" id="fotos-amigos">
+    <div data-role="header" data-theme="a">
+      <a href="#compartir-menu" data-icon="back" data-position="left" data-i18n="atras">Atrás</a>
+      <h1 data-i18n="fotos_amigos">Fotos y vídeos de amigos</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-fotos-amigos" value="es">
+        <label for="idioma-es-fotos-amigos">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-fotos-amigos" value="eu">
+        <label for="idioma-eu-fotos-amigos">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <ul data-role="listview" data-inset="true" id="galeria-amigos"></ul>
+    </div>
+  </div>
+
+  <script src="cordova.js"></script>
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="js/firebase.js"></script>
+  <script src="js/supabase.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

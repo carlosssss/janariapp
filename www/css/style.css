@@ -1,0 +1,208 @@
+/* style.css — Janappria (estilos propios, jQuery Mobile gestiona el resto) */
+
+/* ===== Portada ===== */
+.nota {
+  color: #777;
+  font-style: italic;
+  text-align: center;
+  margin: 10px 0;
+}
+.boton-inicio{
+  background: transparent;
+  background-image: none;
+  border: none;
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow: none;
+}
+.logo-portada{
+  max-width:100%; 
+  height: auto;
+}
+
+.footer2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 3%;
+  position: fixed;
+  bottom: 0;
+  width: 94%;
+  padding: 3% 3%;
+}
+
+.seleccion-idioma {
+  margin: 8px;
+  align-items: center;
+}
+
+/* ===== Selector de idioma (header, todas las pantallas) ===== */
+.selector-idioma-header {
+  margin: 7px 0;
+}
+
+.selector-idioma-header label {
+  padding: 0.4em 0.8em;
+  font-size: 0.85em;
+}
+
+/* ===== Fondo de emojis (portada) ===== */
+#fondo-emojis {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+#portada .ui-header {
+  position: relative;
+  z-index: 3;
+}
+
+#portada .ui-content {
+  position: relative;
+  z-index: 2;
+}
+
+.emoji-cayendo {
+  position: absolute;
+  top: 10px;
+  animation: caer-emoji linear forwards;
+}
+
+@keyframes caer-emoji {
+  to {
+    transform: translateY(115vh) rotate(360deg);
+  }
+}
+
+/* ===== Feed del blog (fotos-amigos) ===== */
+.feed-media {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.feed-audio {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.feed-texto {
+  margin: 6px 0;
+}
+
+.feed-meta {
+  font-size: 0.8rem;
+  color: #777;
+}
+
+/* ===== Bienvenida (menú principal) ===== */
+.bienvenida {
+  text-align: center;
+  font-size: 1.05rem;
+  font-weight: bold;
+  color: #2e7d32;
+  margin: 15px 0;
+}
+
+/* ===== Grid de alimentos ===== */
+.grid-alimentos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.alimento {
+  border: 2px solid #ccc;
+  border-radius: 10px;
+  padding: 14px 10px;
+  cursor: pointer;
+  background: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+  transition: transform 0.1s, background 0.2s;
+}
+
+.alimento:active {
+  transform: scale(0.96);
+}
+
+.alimento.seleccionado {
+  border-color: #4caf50;
+  background: #e8f5e9;
+  font-weight: bold;
+}
+
+.alimento.verde   { border-left: 6px solid #4caf50; }
+.alimento.naranja { border-left: 6px solid #ff9800; }
+.alimento.rojo    { border-left: 6px solid #f44336; }
+
+.alimento.correcto { background: #c8e6c9 !important; }
+.alimento.error    { background: #ffcdd2 !important; }
+
+/* ===== Pirámide ===== */
+.piramide {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 15px 0;
+}
+
+.nivel {
+  padding: 10px;
+  border-radius: 6px;
+  color: #fff;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.nivel-1 { width: 120px; background: #4caf50; }
+.nivel-2 { width: 200px; background: #ff9800; }
+.nivel-3 { width: 280px; background: #f44336; }
+
+/* ===== Fila pirámide ===== */
+#lista-piramide {
+  margin: 15px 0;
+}
+
+.fila-piramide {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin-bottom: 8px;
+}
+
+.fila-piramide input {
+  width: 60px;
+  text-align: center;
+  padding: 6px;
+}
+
+/* ===== Video / Cámara ===== */
+.video-normas {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+#video-camara {
+  width: 100%;
+  border-radius: 10px;
+  background: #000;
+  margin-bottom: 15px;
+}
+
+/* ===== Override leve de jQuery Mobile ===== */
+.ui-page {
+  background: #f4f9f4;
+}
