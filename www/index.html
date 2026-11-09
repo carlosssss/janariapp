@@ -84,9 +84,9 @@
         <option value="2" data-i18n="alumnado">Alumnado</option>
       </select>
       <label for="reg-usuario" data-i18n="usuario">Usuario</label>
-      <input type="text" name="reg-usuario" id="reg-usuario" placeholder="Usuario" data-i18n-placeholder="usuario">
+      <input type="text" name="reg-usuario" id="reg-usuario" placeholder="Usuario" data-i18n-placeholder="usuario" autocomplete="username">
       <label for="reg-contrasena" data-i18n="contrasena">Contraseña</label>
-      <input type="password" name="reg-contrasena" id="reg-contrasena" placeholder="Contraseña" data-i18n-placeholder="contrasena">
+      <input type="password" name="reg-contrasena" id="reg-contrasena" placeholder="Contraseña" data-i18n-placeholder="contrasena" autocomplete="new-password">
       <label for="reg-fecha-nac" data-i18n="fecha_nac">Fecha de nacimiento</label>
       <input type="date" name="reg-fecha-nac" id="reg-fecha-nac">
       <div data-role="footer" class="footer2">
@@ -109,9 +109,9 @@
     </div>
     <div role="main" class="ui-content">
       <label for="usuario" data-i18n="usuario">Usuario</label>
-      <input type="text" name="usuario" id="usuario" placeholder="Usuario" data-i18n-placeholder="usuario">
+      <input type="text" name="usuario" id="usuario" placeholder="Usuario" data-i18n-placeholder="usuario" autocomplete="username">
       <label for="contrasena" data-i18n="contrasena">Contraseña</label>
-      <input type="password" name="contrasena" id="contrasena" placeholder="Contraseña" data-i18n-placeholder="contrasena">
+      <input type="password" name="contrasena" id="contrasena" placeholder="Contraseña" data-i18n-placeholder="contrasena" autocomplete="current-password">
       <a href="#menu-principal" data-role="button" data-theme="b" id="btn-iniciar-sesion" data-i18n="iniciar_sesion">Iniciar sesión</a>
       <a href="#identificacion" data-role="button" data-rel="back">←</a>
     </div>
@@ -132,8 +132,8 @@
     <div role="main" class="ui-content">
       <p class="bienvenida" id="mensaje-bienvenida"></p>
       <div data-role="controlgroup" data-type="vertical">
-        <a href="#juego-piramide" data-role="button" data-i18n="juego_piramide">▲ Juego pirámide</a>
         <a href="#ranking" data-role="button" data-i18n="ranking">🏆 Ranking</a>
+        <a href="#juego-piramide" data-role="button" data-i18n="juego_piramide">▲ Juego pirámide</a>
         <a href="#crear-menu" data-role="button" data-i18n="crear_menu">👩🍳 Crear menú</a>
         <a href="#alimentos-sanos" data-role="button" data-i18n="alimentos_sanos">🍙 Alimentos sanos</a>
         <a href="#compartir-menu" data-role="button" data-i18n="compartir_menu">📷 Compartir menú</a>
@@ -175,9 +175,9 @@
     </div>
     <div role="main" class="ui-content">
       <label for="contrasena-actual" data-i18n="contrasena_actual">Contraseña actual</label>
-      <input type="password" name="contrasena-actual" id="contrasena-actual" data-i18n-placeholder="contrasena_actual">
+      <input type="password" name="contrasena-actual" id="contrasena-actual" data-i18n-placeholder="contrasena_actual" autocomplete="current-password">
       <label for="nueva-contrasena" data-i18n="nueva_contrasena">Nueva contraseña</label>
-      <input type="password" name="nueva-contrasena" id="nueva-contrasena" data-i18n-placeholder="nueva_contrasena">
+      <input type="password" name="nueva-contrasena" id="nueva-contrasena" data-i18n-placeholder="nueva_contrasena" autocomplete="new-password">
       <a href="#ajustes" data-role="button" data-theme="b" id="btn-guardar-contrasena" data-i18n="guardar">✓ Guardar</a>
     </div>
   </div>
@@ -213,7 +213,7 @@
       </div>
     </div>
     <div role="main" class="ui-content">
-      <video controls src="video/normas.mp4" class="video-normas"></video>
+      <video controls src="video/video_juego.mp4" class="video-normas"></video>
       <a href="#elegir-alimentos" data-role="button" data-theme="b" data-i18n="empezar">✓ Empezar</a>
     </div>
   </div>
