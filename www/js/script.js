@@ -35,6 +35,11 @@ var i18n = {
     usuario: "Usuario",
     contrasena: "Contraseña",
 
+    // Desbloqueo
+    desbloqueo: "Desbloqueo",
+    desbloqueo_msg: "Introduce tu contraseña para continuar",
+    desbloquear: "Desbloquear",
+
     // Menú principal
     menu_principal: "Menú principal",
     bienvenida: "Bienvenido",
@@ -216,6 +221,11 @@ var i18n = {
     // Iniciar sesión
     usuario: "Erabiltzailea",
     contrasena: "Pasahitza",
+
+    // Desbloqueo
+    desbloqueo: "Desblokeatzea",
+    desbloqueo_msg: "Sartu zure pasahitza jarraitzeko",
+    desbloquear: "Desblokeatu",
 
     // Menú principal
     menu_principal: "Menu nagusia",
@@ -1078,6 +1088,7 @@ $(document).on("click", "#btn-crear-cuenta", function (e) {
 
   var $btn = $(this).prop("disabled", true);
   var uidCreado = null;
+  sesionRecienIniciada = true;
   auth.createUserWithEmailAndPassword(emailDeUsuario(usuario), contrasena)
     .then(function (result) {
       uidCreado = result.user.uid;
@@ -1125,6 +1136,7 @@ $(document).on("click", "#btn-iniciar-sesion", function (e) {
   if (!usuario || !contrasena) { alert(t("error_credenciales_vacias")); return; }
 
   var $btn = $(this).prop("disabled", true);
+  sesionRecienIniciada = true;
   auth.signInWithEmailAndPassword(emailDeUsuario(usuario), contrasena)
     .then(function () {
       $.mobile.changePage("#menu-principal");
@@ -1168,6 +1180,8 @@ $(document).on("click", "#btn-guardar-contrasena", function (e) {
     });
 });
 
+var sesionRecienIniciada = false;
+
 // --- Protección de páginas: sin sesión no se entra ---
 $(document).on("pagebeforechange", function (e, data) {
   var to = data.toPage;
@@ -1178,18 +1192,46 @@ $(document).on("pagebeforechange", function (e, data) {
   }
 });
 
-// --- Estado de sesión: si ya hay sesión, ir al menú ---
+// --- Estado de sesión: si ya hay sesión, ir al menú o pedir desbloqueo ---
 auth.onAuthStateChanged(function (user) {
   if (user) {
     var actual = $.mobile.activePage ? $.mobile.activePage.attr("id") : "";
-    if (["portada", "explicacion", "identificacion", "iniciar-sesion", "crear-cuenta"].indexOf(actual) >= 0) {
-      $.mobile.changePage("#menu-principal");
+    if (sesionRecienIniciada) {
+      sesionRecienIniciada = false;
+      if (["portada", "explicacion", "identificacion", "iniciar-sesion", "crear-cuenta"].indexOf(actual) >= 0) {
+        $.mobile.changePage("#menu-principal");
+      }
+    } else if (["portada", "explicacion", "identificacion", "iniciar-sesion", "crear-cuenta", "desbloqueo"].indexOf(actual) < 0) {
+      // Reinicio con sesión existente: pedir contraseña
+      $.mobile.changePage("#desbloqueo");
     }
-    // El SDK comparte el token con la RTDB automáticamente; buscarUsuarioRTDB reintenta si falla por timing
     buscarUsuarioRTDB(user.uid, function (u) { usuarioRTDB = u; });
   } else {
     usuarioRTDB = null;
   }
+});
+
+// --- Desbloqueo: reautenticar con la contraseña ---
+$(document).on("click", "#btn-desbloqueo", function (e) {
+  e.preventDefault();
+  var contrasena = $("#contrasena-desbloqueo").val();
+  if (!contrasena) { alert(t("error_credenciales_vacias")); return; }
+  var user = auth.currentUser;
+  if (!user) { $.mobile.changePage("#iniciar-sesion"); return; }
+  var $btn = $(this).prop("disabled", true);
+  var cred = firebase.auth.EmailAuthProvider.credential(user.email, contrasena);
+  user.reauthenticateWithCredential(cred)
+    .then(function () {
+      $("#contrasena-desbloqueo").val("");
+      $.mobile.changePage("#menu-principal");
+    })
+    .catch(function (err) {
+      alert(mensajeErrorAuth(err.code));
+      $("#contrasena-desbloqueo").val("");
+    })
+    .finally(function () {
+      $btn.prop("disabled", false);
+    });
 });
 
 // --- Bienvenida en el menú principal con el nombre de usuario ---

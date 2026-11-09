@@ -117,6 +117,24 @@
     </div>
   </div>
 
+  <!-- ===== Desbloqueo ===== -->
+  <div data-role="page" id="desbloqueo">
+    <div data-role="header" data-theme="a">
+      <h1 data-i18n="desbloqueo">Desbloqueo</h1>
+      <div data-role="controlgroup" data-type="horizontal" data-position="right" class="selector-idioma-header ui-btn-right">
+        <input type="radio" name="idioma" id="idioma-es-desbloqueo" value="es">
+        <label for="idioma-es-desbloqueo">ES</label>
+        <input type="radio" name="idioma" id="idioma-eu-desbloqueo" value="eu">
+        <label for="idioma-eu-desbloqueo">EU</label>
+      </div>
+    </div>
+    <div role="main" class="ui-content">
+      <p data-i18n="desbloqueo_msg">Introduce tu contraseña para continuar</p>
+      <input type="password" name="contrasena-desbloqueo" id="contrasena-desbloqueo" placeholder="Contraseña" data-i18n-placeholder="contrasena" autocomplete="current-password">
+      <a href="#menu-principal" data-role="button" data-theme="b" id="btn-desbloqueo" data-i18n="desbloquear">Desbloquear</a>
+    </div>
+  </div>
+
   <!-- ===== Menú principal ===== -->
   <div data-role="page" id="menu-principal">
     <div data-role="header" data-theme="a">
