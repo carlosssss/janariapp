@@ -133,6 +133,8 @@ var i18n = {
     error_usuario_largo: "El usuario no puede superar 15 caracteres.",
     error_contrasena_corta: "La contraseña debe tener al menos 6 caracteres.",
     error_colectivo: "Elige un colectivo.",
+    error_fecha_vacia: "Indica la fecha de nacimiento.",
+    error_edad_minima: "Debes ser mayor de 18 años para registrarte.",
     error_guardar: "No se pudo guardar en la base de datos. Inténtalo de nuevo.",
     error_credenciales_vacias: "Rellena usuario y contraseña.",
 
@@ -193,7 +195,7 @@ var i18n = {
 
   eu: {
     // Portada
-    fondo_nota: "(Atzeko plano: elikagai osasungarriak erortzen – animazioa zain)",
+    fondo_nota: "(Atzeko planoa: elikagai osasungarriak erortzen – animazioa bidean)",
     entrar: "Sartu",
     elige_idioma: "Hizkuntza aukeratu",
 
@@ -204,19 +206,19 @@ var i18n = {
 
     // Identificación
     identificacion: "Identifikazioa",
-    iniciar_sesion: "Saioa hasi",
-    crear_cuenta: "Kontua sortu",
+    iniciar_sesion: "Hasi saioa",
+    crear_cuenta: "Sortu kontua",
 
     // Crear cuenta
-    colectivo: "Zein taldeari zara:",
+    colectivo: "Zer kolektibotakoa zara:",
     grupo: "Taldea:",
-    profesorado: "Irakasleria",
+    profesorado: "Irakasleak",
     alumnado: "Ikasleak",
     padre_madre: "Gurasoak",
     profesor: "Irakaslea",
     alumno: "Ikaslea",
     otro: "Beste bat",
-    crear_cuenta_btn: "Kontua sortu",
+    crear_cuenta_btn: "Sortu kontua",
 
     // Iniciar sesión
     usuario: "Erabiltzailea",
@@ -224,16 +226,16 @@ var i18n = {
 
     // Desbloqueo
     desbloqueo: "Desblokeatzea",
-    desbloqueo_msg: "Sartu zure pasahitza jarraitzeko",
+    desbloqueo_msg: "Sartu pasahitza jarraitzeko",
     desbloquear: "Desblokeatu",
 
     // Menú principal
     menu_principal: "Menu nagusia",
     bienvenida: "Ongi etorri",
     ajustes: "Ezarpenak",
-    juego_piramide: "▲ Piramide joko",
+    juego_piramide: "▲ Piramidearen jokoa",
     ranking: "🏆 Sailkapena",
-    crear_menu: "👩🍳 Menua sortu",
+    crear_menu: "👩🍳 Menua osatu",
     alimentos_sanos: "🍙 Elikagai osasungarriak",
     compartir_menu: "📷 Menua partekatu",
     inicio: "Hasiera",
@@ -241,16 +243,16 @@ var i18n = {
     atras: "Atzera",
 
     // Ajustes
-    cambiar_contrasena: "Pasahitza aldatu",
-    cerrar_sesion: "Saioa amaitu",
+    cambiar_contrasena: "Aldatu pasahitza",
+    cerrar_sesion: "Itxi saioa",
     nueva_contrasena: "Pasahitz berria",
     guardar: "✓ Gorde",
 
     // Ranking
-    ranking_total: "Sailkapen osoa",
-    pts: " p",
+    ranking_total: "Sailkapen orokorra",
+    pts: " pt",
     cargando: "Kargatzen…",
-    sin_usuarios: "Ez dago erabiltzaririk.",
+    sin_usuarios: "Ez dago erabiltzailerik.",
     tu: "zu",
 
     // Crear menú
@@ -259,8 +261,8 @@ var i18n = {
 
     // Elegir alimentos
     elige_5: "Aukeratu 5 elikagai",
-    seleccionados: "Aukeratutakoak",
-    reiniciar: "Berrabiarazi",
+    seleccionados: "Hautatuak",
+    reiniciar: "Berrezarri",
     calcular: "✓ Kalkulatu",
     seleccionar_exacto: "Aukeratu zehazki",
     alimentos_palabra: "elikagai",
@@ -268,114 +270,116 @@ var i18n = {
     // Puntuación menú
     puntuacion_menu: "Menuaren puntuazioa",
     puntuacion: "Puntuazioa",
-    puntuacion_con_tiempo: "Denborarekin puntuazioa",
-    tiempo_empleado: "Emandako denbora",
-    puntuacion_leyenda: "Berdea = 3 p, laranja = 1 p, gorria = 0 p",
+    puntuacion_con_tiempo: "Puntuazioa denborarekin",
+    tiempo_empleado: "Erabilitako denbora",
+    puntuacion_leyenda: "Berdea = 3 pt, laranja = 1 pt, gorria = 0 pt",
     ok: "Ados",
 
     // Pirámide
-    nivel1: "1 (goian, osasunagoa)",
+    nivel1: "1 (goian, osasungarriena)",
     nivel2: "2 (erdian)",
-    nivel3: "3 (behean, osasunkeekoa)",
-    piramide_instr: "Idatzi zenbakia (1-3) elikagai bakoitzari dagokiona (+2 p acierto bakoitzeko):",
+    nivel3: "3 (behean, gutxien osasungarria)",
+    piramide_instr: "Idatzi elikagai bakoitzari dagokion zenbakia (1-3) (+2 pt asmatze bakoitzeko):",
     resultado_piramide: "Piramidearen emaitza",
-    en_esto_has_fallado: "Honetan huts egin duzu:",
-    todo_correcto: "Denbora guztia zuzena!",
+    en_esto_has_fallado: "Honetan egin duzu huts:",
+    todo_correcto: "Dena zuzen!",
     nivel: "maila",
 
     // Alimentos sanos
     pulsa_sanos: "Sakatu elikagai osasungarriak",
-    sanos_instr: "Aukeratu elikagai osasungarri guztiak. Emaitzek gehienez 10 oinarri-puntu ematen dute; denborak azken puntuazioa murrizten du (gehienez 9,9).",
+    sanos_instr: "Aukeratu elikagai osasungarri guztiak. Asmatzeek gehienez oinarrizko 10 puntu ematen dituzte; denborak azken puntuazioa murrizten du (gehienez 9,9).",
     resultado: "Emaitza",
-    solucion: "Soluzioa",
+    solucion: "Ebazpena",
 
     // Compartir
     compartir_tu_menu: "Partekatu zure menua",
     camara: "Kamera",
-    hacer_foto: "📷 Argazkia egin",
+    hacer_foto: "📷 Atera argazkia",
     fotos_amigos: "📁 Lagunen argazkiak eta bideoak",
-    no_camara: "Ezin izan da kamerara atzitu.",
-    camara_no_activa: "Kamera ez dago aktibo.",
-    foto_nativa: "📷 Argazkia egin (kamera natiboa)",
-    video_nativo: "🎥 Bideoa grabatu (kamera natiboa)",
+    no_camara: "Ezin izan da kamera atzitu.",
+    camara_no_activa: "Kamera ez dago aktibatuta.",
+    foto_nativa: "📷 Atera argazkia (kamera natiboa)",
+    video_nativo: "🎥 Grabatu bideoa (kamera natiboa)",
     error_capture: "Ezin izan da kamera natiboa erabili.",
-    foto_de: "Argazkia:",
-    video_de: "Bideoa:",
-    pulsar_reproducir: "– sakatu errepikatzeko",
-    sin_publicaciones: "Ez dago zure taldeko argitalpenik.",
+    foto_de: "Egilea:",
+    video_de: "Bideoaren egilea:",
+    pulsar_reproducir: "– sakatu erreproduzitzeko",
+    sin_publicaciones: "Ez dago argitalpenik zure taldean.",
 
     // Blog
-    texto_opcional: "Testua (hautazkoa):",
-    publicar: "⬆ Blogean argitaratu",
+    texto_opcional: "Testua (aukerakoa):",
+    publicar: "⬆ Argitaratu blogean",
     publicado_ok: "Blogean argitaratuta.",
-    error_sin_archivo: "Aukeratu argazki, bideo edo audio bat lehenik.",
-    error_subida: "Ezin izan da fitxategia igo. Saiatu berriz.",
-    error_rtdb_usuario: "Ez da zure erabiltzailerik aurkitzen datu-basean. Saioa hasi berriz.",
+    error_sin_archivo: "Hautatu lehenik argazki, bideo edo audio bat.",
+    error_subida: "Ezin izan da fitxategia igo. Saiatu berriro.",
+    error_rtdb_usuario: "Ez da zure erabiltzailea datu-basean aurkitu. Hasi saioa berriro.",
 
     // Alerts
-    contrasena_cambiada: "Pasahitza aldatuta.",
-    contrasena_actual: "Pasahitz unekoa",
+    contrasena_cambiada: "Pasahitza aldatu da.",
+    contrasena_actual: "Uneko pasahitza",
     fecha_nac: "Jaiotza-data",
-    error_usuario_vacio: "Idatzi erabiltzaile bat.",
-    error_usuario_largo: "Erabiltzaileak 15 karaktere baino gehiago ezin ditu izan.",
+    error_usuario_vacio: "Idatzi erabiltzaile-izen bat.",
+    error_usuario_largo: "Erabiltzaileak ezin ditu 15 karaktere baino gehiago izan.",
     error_contrasena_corta: "Pasahitzak gutxienez 6 karaktere izan behar ditu.",
-    error_colectivo: "Aukeratu talde bat.",
-    error_guardar: "Ezin izan da datu-basetean gordeta. Saiatu berriz.",
-    error_credenciales_vacias: "Betetzen erabiltzailea eta pasahitza.",
+    error_colectivo: "Aukeratu kolektibo bat.",
+    error_fecha_vacia: "Zehaztu jaiotza-data.",
+    error_edad_minima: "18 urte baino gehiago izan behar dituzu erregistratzeko.",
+    error_guardar: "Ezin izan da datu-basean gorde. Saiatu berriro.",
+    error_credenciales_vacias: "Bete erabiltzailea eta pasahitza.",
 
     // Alimentos (menú)
-    al_ensalada: "Barazkidetz",
-    al_lentejas: "Lentegiak",
-    al_macedonia: "Fruta-mixta",
-    al_agua: "Ur",
+    al_ensalada: "Entsalada",
+    al_lentejas: "Lentillak",
+    al_macedonia: "Fruta-mazedonia",
+    al_agua: "Ura",
     al_pez: "Arraina",
     al_verduras: "Barazkiak",
-    al_fruta: "Frutak",
-    al_yogur: "Yogur",
-    al_pasta_arroz: "Pasta/Eraia",
-    al_carne: "Otea",
-    al_huevos_fritos: "Arraoi frituak",
-    al_huevos_cocidos: "Arraoi egosiak",
+    al_fruta: "Fruta",
+    al_yogur: "Jogurta",
+    al_pasta_arroz: "Pasta/Arroza",
+    al_carne: "Haragia",
+    al_huevos_fritos: "Arrautza frijituak",
+    al_huevos_cocidos: "Arrautza egosiak",
     al_queso: "Gazta",
     al_pan: "Ogia",
-    al_zumo: "Zuma (brik)",
-    al_bolleria: "Pasteiak",
-    al_refrescos: "Edari gaztasiak",
+    al_zumo: "Zukua (brik)",
+    al_bolleria: "Gozogintza",
+    al_refrescos: "Freskagarriak",
     al_chocolate: "Txokolatea",
-    al_chicles: "Matxixak",
+    al_chicles: "Txikleak",
     al_nuggets: "Nuggetak",
 
     // Alimentos (pirámide)
-    pir_refresco: "Edari gaztasia",
-    pir_arroz: "Eraia",
-    pir_macedonia: "Fruta-mixta",
-    pir_fruta: "Frutak",
+    pir_refresco: "Freskagarria",
+    pir_arroz: "Arroza",
+    pir_macedonia: "Fruta-mazedonia",
+    pir_fruta: "Fruta",
     pir_pescado: "Arraina",
     pir_verduras: "Barazkiak",
-    pir_agua: "Ur",
+    pir_agua: "Ura",
     pir_pasta: "Pasta",
     pir_pan: "Ogia",
-    pir_huevos: "Arraoiak",
+    pir_huevos: "Arrautzak",
     pir_chocolate: "Txokolatea",
-    pir_patatas: "Patata frituak",
+    pir_patatas: "Patata frijituak",
 
     // Alimentos (sanos)
-    san_patatas: "Patata frituak",
-    san_brocoli: "Brotxea",
-    san_cocacola: "Coca cola",
-    san_manzana: "Marruska",
+    san_patatas: "Patata frijituak",
+    san_brocoli: "Brokolia",
+    san_cocacola: "Coca-Cola",
+    san_manzana: "Sagarra",
     san_pescado: "Arraina",
     san_tarta: "Tarta",
-    san_chupachups: "Chupa-chups",
-    san_gazpacho: "Gazpaitxo",
+    san_chupachups: "Txupa-txupsa",
+    san_gazpacho: "Gatpatxoa",
     san_verduras: "Barazkiak",
-    san_fruta: "Frutak",
-    san_yogur: "Yogur",
-    san_pan_integral: "Ogi osasungarria",
-    san_hamburguesa: "Hamburguesa",
+    san_fruta: "Fruta",
+    san_yogur: "Jogurta",
+    san_pan_integral: "Ogi integrala",
+    san_hamburguesa: "Hanburgesa",
     san_pizza: "Pizza",
-    san_donut: "Donuta",
-    san_bacon: "Bacon"
+    san_donut: "Dona",
+    san_bacon: "Bakona"
   }
 };
 
@@ -1085,6 +1089,13 @@ $(document).on("click", "#btn-crear-cuenta", function (e) {
   if (usuario.length > 15) { alert(t("error_usuario_largo")); return; }
   if (contrasena.length < 6) { alert(t("error_contrasena_corta")); return; }
   if (!colectivo) { alert(t("error_colectivo")); return; }
+  if (!fechaNac) { alert(t("error_fecha_vacia")); return; }
+  var nac = new Date(fechaNac);
+  var hoy = new Date();
+  var edad = hoy.getFullYear() - nac.getFullYear();
+  var m = hoy.getMonth() - nac.getMonth();
+  if (m < 0 || (m === 0 && hoy.getDate() < nac.getDate())) edad--;
+  if (edad < 18) { alert(t("error_edad_minima")); return; }
 
   var $btn = $(this).prop("disabled", true);
   var uidCreado = null;
