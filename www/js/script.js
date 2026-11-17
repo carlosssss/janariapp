@@ -1140,6 +1140,11 @@ $(document).on("click", "#btn-crear-cuenta", function (e) {
 });
 
 // --- Iniciar sesión ---
+function limpiarContrasenaLogin() {
+  var el = document.getElementById("contrasena");
+  if (el) el.value = "";
+  $("#contrasena").val("");
+}
 $(document).on("click", "#btn-iniciar-sesion", function (e) {
   e.preventDefault();
   var usuario = $("#usuario").val().trim();
@@ -1150,6 +1155,7 @@ $(document).on("click", "#btn-iniciar-sesion", function (e) {
   sesionRecienIniciada = true;
   auth.signInWithEmailAndPassword(emailDeUsuario(usuario), contrasena)
     .then(function () {
+      limpiarContrasenaLogin();
       $.mobile.changePage("#menu-principal");
     })
     .catch(function (err) {
@@ -1159,6 +1165,14 @@ $(document).on("click", "#btn-iniciar-sesion", function (e) {
       $btn.prop("disabled", false);
     });
 });
+
+// --- Limpiar contraseña en transiciones y ciclo de vida ---
+$(document).on("pagecreate pagebeforeshow pagehide", "#iniciar-sesion", limpiarContrasenaLogin);
+document.addEventListener("deviceready", limpiarContrasenaLogin, false);
+document.addEventListener("pause", limpiarContrasenaLogin, false);
+window.addEventListener("pageshow", limpiarContrasenaLogin);
+window.addEventListener("beforeunload", limpiarContrasenaLogin);
+$(limpiarContrasenaLogin);
 
 // --- Cerrar sesión ---
 $(document).on("click", "#btn-cerrar-sesion", function (e) {
