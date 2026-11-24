@@ -22,7 +22,8 @@
       "android"
     ],
     "plugins": {
-      "cordova-plugin-media-capture": {}
+      "cordova-plugin-media-capture": {},
+      "cordova-plugin-file": {}
     }
   }
 }

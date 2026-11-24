@@ -14,7 +14,7 @@
 
     <!-- Android 11+: visibilidad para lanzar la cámara de vídeo -->
     <config-file target="AndroidManifest.xml" parent="/manifest/queries">
-        <intent android:autoVerify="false">
+        <intent>
             <action android:name="android.media.action.VIDEO_CAPTURE" />
         </intent>
     </config-file>

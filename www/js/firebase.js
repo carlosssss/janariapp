@@ -1,5 +1,5 @@
-// firebase.js — Configuración de Firebase (JanariApp)
-var firebaseConfig = {
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
   apiKey: "AIzaSyAQwIbCxc61MF6plWB_Zqy8KMSHdlVAX1E",
   authDomain: "janariapp-5397f.firebaseapp.com",
   databaseURL: "https://janariapp-5397f-default-rtdb.europe-west1.firebasedatabase.app",
