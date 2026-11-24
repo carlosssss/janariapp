@@ -490,3 +490,9 @@ function registrarPartida(juego, puntos) {
     })
     .catch(function (err) { console.error("[RTDB] Error en registrarPartida:", err); });
 }
+
+function limpiarContrasenaLogin() {
+  var el = document.getElementById("contrasena");
+  if (el) el.value = "";
+  $("#contrasena").val("");
+}
