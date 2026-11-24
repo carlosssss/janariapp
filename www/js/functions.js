@@ -7,12 +7,25 @@ function t(key) {
   return (i18n[langActual] && i18n[langActual][key]) || key;
 }
 
+function sincronizarSelectoresIdioma(lang) {
+  $('input[name^="idioma-"]').each(function () {
+    var $input = $(this);
+    var marcado = ($input.val() === lang);
+    if ($input.prop("checked") !== marcado) {
+      $input.prop("checked", marcado);
+    }
+    if ($input.data("mobile-checkboxradio")) {
+      $input.checkboxradio("refresh");
+    }
+  });
+}
+
 function aplicarIdioma(lang) {
   langActual = lang;
   document.documentElement.lang = (lang === "eu") ? "eu" : "es";
 
   // Sincroniza los selectores ES/EU de todas las pantallas y persiste la elección
-  $('input[name=idioma][value="' + lang + '"]').prop("checked", true);
+  sincronizarSelectoresIdioma(lang);
   try { localStorage.setItem("langActual", lang); } catch (err) { /* sin almacenamiento */ }
 
   // Elementos con data-i18n → text
@@ -115,6 +128,11 @@ function puntosBest(u) {
   return Math.round(total * 10) / 10;
 }
 
+function puntosJuego(u, juego) {
+  var j = u.jugadas || {};
+  return Math.round(limitarPuntuacion(j[juego]) * 10) / 10;
+}
+
 // ================================================================
 // 3. RENDER FUNCIONES
 // ================================================================
@@ -169,30 +187,59 @@ function renderSanos() {
   });
 }
 
+function renderListaRanking($lista, usuarios, obtenerPuntos) {
+  $lista.empty();
+  if (!usuarios.length) {
+    $lista.append($("<li>").text(t("sin_usuarios")));
+    if ($lista.hasClass("ui-listview")) $lista.listview("refresh");
+    return;
+  }
+  var ordenados = usuarios.slice().sort(function (a, b) {
+    return obtenerPuntos(b) - obtenerPuntos(a);
+  });
+  ordenados.forEach(function (u, i) {
+    var esTuyo = usuarioRTDB && u.userID === usuarioRTDB.userID;
+    var texto = (i + 1) + ". " + u.nombre + " – " + obtenerPuntos(u) + t("pts") + (esTuyo ? " (" + t("tu") + ")" : "");
+    $lista.append($("<li>").text(texto));
+  });
+  if ($lista.hasClass("ui-listview")) $lista.listview("refresh");
+}
+
+function configRanking(tipo) {
+  if (tipo === "piramide") return { titulo: "juego_piramide", fn: function (u) { return puntosJuego(u, "piramide"); } };
+  if (tipo === "menu") return { titulo: "crear_menu", fn: function (u) { return puntosJuego(u, "menu"); } };
+  if (tipo === "sanos") return { titulo: "alimentos_sanos", fn: function (u) { return puntosJuego(u, "sanos"); } };
+  return { titulo: "ranking_total", fn: puntosBest };
+}
+
+function mostrarRankingActivo() {
+  var cfg = configRanking(rankingActivo);
+  $("#nav-ranking a").removeClass("ui-btn-active");
+  $('#nav-ranking a[data-ranking="' + rankingActivo + '"]').addClass("ui-btn-active");
+  $("#titulo-ranking-activo").attr("data-i18n", cfg.titulo).text(t(cfg.titulo));
+
+  var $lista = $("#lista-ranking");
+  if (rankingCargando) {
+    $lista.empty().append($("<li>").text(t("cargando")));
+    if ($lista.hasClass("ui-listview")) $lista.listview("refresh");
+    return;
+  }
+  renderListaRanking($lista, rankingUsuarios, cfg.fn);
+}
+
 function renderRankings() {
-  var $total = $("#lista-ranking-total");
-  $total.empty();
-  $total.append($("<li>").text(t("cargando")));
-  if ($total.hasClass("ui-listview")) $total.listview("refresh");
+  rankingCargando = true;
+  mostrarRankingActivo();
 
   database.ref("users").once("value").then(function (snap) {
-    var usuarios = listaUsuarios(snap.val()).filter(function (u) { return u.nombre; });
-    usuarios.sort(function (a, b) { return puntosBest(b) - puntosBest(a); });
-    $total.empty();
-    if (!usuarios.length) {
-      $total.append($("<li>").text(t("sin_usuarios")));
-    }
-    usuarios.forEach(function (u, i) {
-      var esTuyo = usuarioRTDB && u.userID === usuarioRTDB.userID;
-      var texto = (i + 1) + ". " + u.nombre + " – " + puntosBest(u) + t("pts") + (esTuyo ? " (" + t("tu") + ")" : "");
-      $total.append($("<li>").text(texto));
-    });
-    if ($total.hasClass("ui-listview")) $total.listview("refresh");
+    rankingUsuarios = listaUsuarios(snap.val()).filter(function (u) { return u.nombre; });
+    rankingCargando = false;
+    mostrarRankingActivo();
   }).catch(function (err) {
     console.error("[RTDB] Error en renderRankings:", err);
-    $total.empty();
-    $total.append($("<li>").text(t("sin_usuarios")));
-    if ($total.hasClass("ui-listview")) $total.listview("refresh");
+    rankingUsuarios = [];
+    rankingCargando = false;
+    mostrarRankingActivo();
   });
 }
 
@@ -232,7 +279,7 @@ function renderGaleriaAmigos() {
       var $li = $("<li>");
       if (mediaURL) {
         if (/\.(jpe?g|png|gif|webp)$/i.test(mediaURL)) {
-          $li.append($("<img>").attr("src", mediaURL).attr("alt", "").addClass("feed-media"));
+          $li.append($("<img>").attr("src", mediaURL).attr("alt", "").addClass("feed-media feed-img"));
         } else if (/\.(mp3|wav|ogg|m4a)$/i.test(mediaURL)) {
           $li.append($("<audio>").attr("src", mediaURL).attr("controls", true).addClass("feed-audio"));
         } else if (/\.(mp4|webm|mov)$/i.test(mediaURL)) {
@@ -254,6 +301,18 @@ function renderGaleriaAmigos() {
     $gal.append($("<li>").text(t("sin_publicaciones")));
     if ($gal.hasClass("ui-listview")) $gal.listview("refresh");
   });
+}
+
+function abrirVisorImagen(src, texto) {
+  $("#visor-imagen-img").attr("src", src);
+  $("#visor-imagen-texto").text(texto || "").toggle(!!texto);
+  $("#visor-imagen").css("display", "flex");
+}
+
+function cerrarVisorImagen() {
+  $("#visor-imagen").hide();
+  $("#visor-imagen-img").attr("src", "");
+  $("#visor-imagen-texto").text("");
 }
 
 // --- Bienvenida en el menú principal con el nombre de usuario ---

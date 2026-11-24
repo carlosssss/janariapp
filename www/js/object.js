@@ -61,6 +61,10 @@ var i18n = {
 
     // Ranking
     ranking_total: "Ranking total",
+    ranking_tab_total: "Total",
+    ranking_tab_piramide: "Pirámide",
+    ranking_tab_menu: "Menú",
+    ranking_tab_sanos: "Sanos",
     pts: " pts",
     cargando: "Cargando…",
     sin_usuarios: "No hay usuarios.",
@@ -251,6 +255,10 @@ var i18n = {
 
     // Ranking
     ranking_total: "Sailkapen orokorra",
+    ranking_tab_total: "Orokorra",
+    ranking_tab_piramide: "Piramidea",
+    ranking_tab_menu: "Menua",
+    ranking_tab_sanos: "Osasungarriak",
     pts: " pt",
     cargando: "Kargatzen…",
     sin_usuarios: "Ez dago erabiltzailerik.",
@@ -484,6 +492,9 @@ var PAGINAS_PROTEGIDAS = [
 
 var usuarioRTDB = null;
 var sesionRecienIniciada = false;
+var rankingActivo = "total";
+var rankingUsuarios = [];
+var rankingCargando = false;
 
 var EMOJIS_FONDO = ["🍎", "🍌", "🍇", "🍓", "🥕", "🥦", "🍅", "🥒", "🍊", "🍐", "🥬", "🍍", "🥑", "🫐", "🍑"];
 var intervaloEmojis = null;

@@ -11,8 +11,12 @@ sanosRonda = barajar(ALIMENTOS_SANOS).slice(0, SANOS_MOSTRADOS);
 // 2. SELECTOR DE IDIOMA
 // ================================================================
 // Selector de idioma (presente en el header de todas las pantallas)
-$(document).on("change", "input[name=idioma]", function () {
+$(document).on("change", 'input[name^="idioma-"]', function () {
   aplicarIdioma($(this).val());
+});
+
+$(document).on("pagebeforeshow", '[data-role="page"]', function () {
+  sincronizarSelectoresIdioma(langActual);
 });
 
 // ================================================================
@@ -34,8 +38,30 @@ $(document).on("pageshow", "#ranking", function () {
   renderRankings();
 });
 
+$(document).on("click", "#nav-ranking a[data-ranking]", function (e) {
+  e.preventDefault();
+  rankingActivo = $(this).attr("data-ranking") || "total";
+  mostrarRankingActivo();
+});
+
 $(document).on("pageshow", "#fotos-amigos", function () {
   renderGaleriaAmigos();
+});
+
+$(document).on("pagehide", "#fotos-amigos", function () {
+  cerrarVisorImagen();
+});
+
+$(document).on("click", "#galeria-amigos img.feed-img", function () {
+  var src = $(this).attr("src");
+  if (!src) return;
+  var texto = $(this).closest("li").find(".feed-texto").text();
+  abrirVisorImagen(src, texto);
+});
+
+$(document).on("click", "#visor-imagen, #btn-cerrar-visor", function (e) {
+  e.preventDefault();
+  cerrarVisorImagen();
 });
 
 $(document).on("pagecreate", "#camara", function () {
@@ -307,8 +333,9 @@ window.addEventListener("beforeunload", limpiarContrasenaLogin);
 $(limpiarContrasenaLogin);
 
 // --- Cerrar sesión ---
-$(document).on("click", "#btn-cerrar-sesion", function (e) {
+$(document).on("click", "#btn-cerrar-sesion, #btn-cerrar-sesion-desbloqueo", function (e) {
   e.preventDefault();
+  $("#contrasena-desbloqueo").val("");
   auth.signOut().then(function () {
     $.mobile.changePage("#portada");
   }).catch(function () {
