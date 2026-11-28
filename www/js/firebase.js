@@ -12,5 +12,4 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 
 var auth = firebase.auth();
-var firestore = firebase.firestore();
 var database = firebase.database();

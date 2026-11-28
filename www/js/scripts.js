@@ -285,15 +285,6 @@ $(document).on("click", "#btn-crear-cuenta", function (e) {
   auth.createUserWithEmailAndPassword(emailDeUsuario(usuario), contrasena)
     .then(function (result) {
       uidCreado = result.user.uid;
-      // Firestore: no bloquea la RTDB si falla (p. ej. "client is offline")
-      var datos = {
-        usuario: usuario,
-        colectivo: colectivo,
-        fechaNac: fechaNac || null,
-        puntos: 0,
-        creado: firebase.firestore.FieldValue.serverTimestamp()
-      };
-      firestore.collection("usuarios").doc(uidCreado).set(datos).catch(function () {});
       // RTDB (con reintentos y refresco de token por timing tras el alta)
       return guardarUsuarioRTDB({
         fecha: fechaNac || "",

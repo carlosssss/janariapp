@@ -325,12 +325,12 @@ function renderBienvenida() {
   if (usuarioRTDB && usuarioRTDB.nombre) {
     $("#mensaje-bienvenida").text(t("bienvenida") + ", " + usuarioRTDB.nombre);
   } else {
-    firestore.collection("usuarios").doc(user.uid).get().then(function (doc) {
-      if (doc.exists && doc.get("usuario")) {
-        $("#mensaje-bienvenida").text(t("bienvenida") + ", " + doc.get("usuario"));
+    buscarUsuarioRTDB(user.uid, function (u) {
+      if (!auth.currentUser || auth.currentUser.uid !== user.uid) return;
+      usuarioRTDB = u;
+      if (u && u.nombre) {
+        $("#mensaje-bienvenida").text(t("bienvenida") + ", " + u.nombre);
       }
-    }).catch(function () {
-      // Sin conexión o error puntual: se queda el nombre extraído del email
     });
   }
 }
