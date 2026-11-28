@@ -316,7 +316,7 @@ function cerrarVisorImagen() {
   $("#visor-imagen-texto").text("");
 }
 
-// --- Bienvenida en el menú principal con el nombre de usuario ---
+// Bienvenida en el menú principal con el nombre de usuario
 function renderBienvenida() {
   var user = auth.currentUser;
   if (!user) return;
@@ -351,7 +351,7 @@ function lanzarEmoji() {
 // ================================================================
 // 4. COMPARTIR / CÁMARA / BLOG
 // ================================================================
-// --- Supabase: subida de archivos del blog ---
+// Supabase: subida de archivos del blog
 function subirArchivoSupabase(archivo) {
   var nombre = (usuarioRTDB ? usuarioRTDB.userID + "-" : "") + Date.now() + "-" +
     (archivo.name || "archivo").replace(/[^\w.\-]+/g, "_");
@@ -371,7 +371,7 @@ function subirArchivoSupabase(archivo) {
   });
 }
 
-// --- Blog: publicar una entrada en el grupo del usuario ---
+// Blog: publicar una entrada en el grupo del usuario
 function publicarEnBlog(archivo, texto) {
   if (!usuarioRTDB || !usuarioRTDB.userID || !usuarioRTDB.group_groupID) {
     alert(t("error_rtdb_usuario"));
@@ -419,7 +419,7 @@ function mostrarFotoCapturada(archivo) {
   $("#publicar-foto").show();
 }
 
-// --- Cámara nativa: cordova-plugin-media-capture ---
+// Cámara nativa: cordova-plugin-media-capture
 // El File de Cordova solo describe el archivo: hay que leer sus bytes antes
 // de subirlo, o fetch lo convierte en la cadena "[object Object]".
 function mediaFileAArchivo(mediaFile, alListo) {

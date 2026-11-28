@@ -170,7 +170,7 @@ $(document).on("click", "#btn-calcular-piramide", function (e) {
   }
 });
 
-// --- Alimentos sanos ---
+// Alimentos sanos
 $(document).on("click", "#btn-calcular-sanos", function (e) {
   var totalSano = sanosRonda.filter(function (a) { return a.sano; }).length;
   var aciertos = 0;
@@ -385,7 +385,7 @@ $(document).on("click", "#btn-guardar-contrasena", function (e) {
     });
 });
 
-// --- Protección de páginas: sin sesión no se entra ---
+// Protección de páginas: sin sesión no se entra
 $(document).on("pagebeforechange", function (e, data) {
   var to = data.toPage;
   if (typeof to !== "string") to = (to && to.attr) ? to.attr("id") : "";
@@ -397,7 +397,7 @@ $(document).on("pagebeforechange", function (e, data) {
   }
 });
 
-// --- Estado de sesión: si ya hay sesión, ir al menú o pedir desbloqueo ---
+// Estado de sesión: si ya hay sesión, ir al menú o pedir desbloqueo
 auth.onAuthStateChanged(function (user) {
   if (user) {
     var actual = $.mobile.activePage ? $.mobile.activePage.attr("id") : "";
@@ -416,7 +416,7 @@ auth.onAuthStateChanged(function (user) {
   }
 });
 
-// --- Desbloqueo: reautenticar con la contraseña ---
+// Desbloqueo: reautenticar con la contraseña
 $(document).on("click", "#btn-desbloqueo", function (e) {
   e.preventDefault();
   var contrasena = $("#contrasena-desbloqueo").val();
