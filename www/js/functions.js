@@ -83,7 +83,8 @@ function maxMenuPosible(ronda) {
 function calcularPuntuacionTiempo(juego, puntosBase) {
   var inicio = iniciosPartida[juego];
   var segundos = inicio === null ? 0 : Math.max(0, (performance.now() - inicio) / 1000);
-  var factor = TIEMPO_CASTIGO_SEGUNDOS / (TIEMPO_CASTIGO_SEGUNDOS + segundos);
+  var segundosPenalizados = Math.max(0, segundos - TIEMPO_GRACIA_SEGUNDOS);
+  var factor = TIEMPO_CASTIGO_SEGUNDOS / (TIEMPO_CASTIGO_SEGUNDOS + segundosPenalizados);
   var puntos = Math.round(puntosBase * factor * 10) / 10;
   return {
     puntos: Math.min(PUNTUACION_MAXIMA, Math.max(0, puntos)),

@@ -240,6 +240,25 @@ $(document).on("click", "#btn-foto-nativa", function (e) {
 // 5. EVENTOS DE AUTENTICACIÓN Y PROTECCIÓN DE PÁGINAS
 // ================================================================
 
+// --- Recordar los nombres de usuario entre aperturas de la app ---
+$(function () {
+  $("#usuario, #reg-usuario").each(function () {
+    var campo = this;
+    var clave = "janariapp:auth:" + campo.id;
+
+    try {
+      var guardado = localStorage.getItem(clave);
+      if (guardado !== null) campo.value = guardado;
+    } catch (err) { /* sin almacenamiento */ }
+
+    $(campo).on("input change", function () {
+      try {
+        localStorage.setItem(clave, campo.value);
+      } catch (err) { /* sin almacenamiento */ }
+    });
+  });
+});
+
 // --- Crear cuenta ---
 $(document).on("click", "#btn-crear-cuenta", function (e) {
   e.preventDefault();

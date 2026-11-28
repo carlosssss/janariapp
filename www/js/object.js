@@ -469,6 +469,7 @@ var sanosRonda = [];
 var sanosPulsados = [];
 
 var PUNTUACION_MAXIMA = 9.9;
+var TIEMPO_GRACIA_SEGUNDOS = 1.5;
 var TIEMPO_CASTIGO_SEGUNDOS = 10;
 var iniciosPartida = { menu: null, piramide: null, sanos: null };
 var menuSumado = false;
